@@ -6,7 +6,7 @@
     "url": "https://github.com/seo-skills"
   },
   "metadata": {
-    "description": "SEOmator GEO Audit Skill: GEO and SEO audit tooling for Claude Code",
+    "description": "SEOmator's SEO and GEO skills for Claude Code: GEO audits, Search Console, title match, AI visibility and AI crawlers",
     "version": "1.2.1"
   },
   "plugins": [
@@ -27,6 +27,86 @@
         "seo",
         "ai-search",
         "audit"
+      ],
+      "category": "workflow"
+    },
+    {
+      "name": "search-console",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/seo-skills/search-console-skill.git",
+        "ref": "v0.1.0"
+      },
+      "description": "Read a site's Google Search Console through SEOmator: explain a traffic drop, find queries close to page one, check indexing, and tell whether a change worked.",
+      "version": "0.1.0",
+      "author": {
+        "name": "SEOmator"
+      },
+      "keywords": [
+        "seo",
+        "google-search-console",
+        "traffic-drop",
+        "indexing"
+      ],
+      "category": "workflow"
+    },
+    {
+      "name": "ai-title-match",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/seo-skills/ai-title-match-skill.git",
+        "ref": "v0.1.0"
+      },
+      "description": "Score how well each page's title matches the searches it already earns, and flag page-one results whose click-through falls below the site's own curve.",
+      "version": "0.1.0",
+      "author": {
+        "name": "SEOmator"
+      },
+      "keywords": [
+        "seo",
+        "titles",
+        "ctr",
+        "google-search-console"
+      ],
+      "category": "workflow"
+    },
+    {
+      "name": "ai-visibility",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/seo-skills/ai-visibility-skill.git",
+        "ref": "v0.1.0"
+      },
+      "description": "Measure how often ChatGPT, Google AI Mode and Gemini name a brand, which sources they read, how they describe it, and which questions competitors win.",
+      "version": "0.1.0",
+      "author": {
+        "name": "SEOmator"
+      },
+      "keywords": [
+        "geo",
+        "ai-search",
+        "ai-visibility",
+        "chatgpt"
+      ],
+      "category": "workflow"
+    },
+    {
+      "name": "ai-crawler",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/seo-skills/ai-crawler-skill.git",
+        "ref": "v0.1.0"
+      },
+      "description": "See which AI crawlers a site lets in, whether they get past the firewall, what each one does with the pages, and how much each sends back, from Cloudflare Radar.",
+      "version": "0.1.0",
+      "author": {
+        "name": "SEOmator"
+      },
+      "keywords": [
+        "geo",
+        "ai-crawlers",
+        "robots-txt",
+        "cloudflare-radar"
       ],
       "category": "workflow"
     }

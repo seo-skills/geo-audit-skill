@@ -7,6 +7,13 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- **The `seomator` marketplace lists four more SEOmator skills**, each released from
+  its own repo: `search-console`, `ai-title-match`, `ai-visibility` and `ai-crawler`
+  (`/plugin install <name>@seomator`). The manifest tests and the skill lint hold the
+  `geo` entry to this release, and each other entry to its own version and tag.
+
 ### Fixed
 
 - **All nine skills install through skills.sh.** Six skill descriptions held an

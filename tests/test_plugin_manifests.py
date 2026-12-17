@@ -15,6 +15,7 @@ on every release tag, on Ubuntu, macOS and Windows.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -75,10 +76,18 @@ def test_the_skills_array_matches_the_directories_on_disk():
     assert declared == on_disk
 
 
+def geo_entries() -> list[dict]:
+    return [entry for entry in marketplace()["plugins"] if entry["name"] == plugin()["name"]]
+
+
+def test_the_marketplace_lists_this_plugin_once():
+    assert len(geo_entries()) == 1
+
+
 def test_both_manifests_carry_the_current_version():
     assert plugin()["version"] == CLI_VERSION
     assert marketplace()["metadata"]["version"] == CLI_VERSION
-    for entry in marketplace()["plugins"]:
+    for entry in geo_entries():
         assert entry["version"] == CLI_VERSION
 
 
@@ -99,11 +108,25 @@ def test_the_marketplace_points_at_this_repository_at_this_release():
     without GitHub keys."""
     from geo_audit._version import REPO_URL
 
-    for entry in marketplace()["plugins"]:
+    for entry in geo_entries():
         source = entry["source"]
         assert source["source"] == "url"
         assert source["url"] == f"{REPO_URL}.git"
         assert source["ref"] == f"v{CLI_VERSION}"
+
+
+def test_other_seomator_skills_are_pinned_to_their_own_release():
+    """The marketplace also lists SEOmator's other skills, each from its own repo.
+    Each is served from a release tag over HTTPS, like this plugin, and the tag
+    matches the version the entry declares."""
+    others = [entry for entry in marketplace()["plugins"] if entry["name"] != plugin()["name"]]
+    assert len({entry["name"] for entry in others}) == len(others)
+    for entry in others:
+        source = entry["source"]
+        assert source["source"] == "url"
+        assert re.fullmatch(r"https://github\.com/seo-skills/[a-z0-9-]+-skill\.git", source["url"])
+        assert source["ref"] == f"v{entry['version']}"
+        assert re.fullmatch(r"\d+\.\d+\.\d+", entry["version"])
 
 
 def test_the_skill_namespace_is_stable():

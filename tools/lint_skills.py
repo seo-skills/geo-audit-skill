@@ -261,12 +261,15 @@ def lint_versions(report: Report, version: str) -> None:
         f"metadata.version must be {version}",
     )
     for entry in market["plugins"]:
+        # The marketplace also lists SEOmator's other skills, each released from its
+        # own repo: hold each to its own version, and only the geo entry to this one.
+        expected = version if entry.get("name") == "geo" else entry.get("version")
         report.check(
-            entry.get("version") == version,
+            entry.get("version") == expected,
             ".claude-plugin/marketplace.json",
-            f"plugins[{entry.get('name')}].version must be {version}",
+            f"plugins[{entry.get('name')}].version must be {expected}",
         )
-        check_plugin_source(report, entry, version)
+        check_plugin_source(report, entry, expected)
 
 
 def check_plugin_source(report: Report, entry: dict, version: str) -> None:
